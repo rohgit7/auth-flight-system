@@ -12,13 +12,13 @@ pipeline {
 
         stage('Install Node Dependencies') {
             steps {
-                bat 'cd auth-service && npm install'
+                bat 'npm install'
             }
         }
 
         stage('Build Auth Image') {
             steps {
-                bat 'docker build -t auth-service ./auth-service'
+                bat 'docker build -t auth-service .'
             }
         }
 
@@ -69,8 +69,8 @@ pipeline {
     post {
         success {
             echo "✅ Pipeline completed successfully"
-            echo "🔐 Auth Service  : http://<HOST>:3000"
-            echo "✈️ Scraper Page : Redirects after login"
+            echo "🔐 Auth Service running on port 3000"
+            echo "✈️ Flight Scraper reachable after login"
         }
 
         failure {
